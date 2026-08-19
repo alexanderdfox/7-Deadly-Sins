@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI → Calories to Explode Calculator (Satirical)</title>
+  <style>
+    :root {
+      --bg: #0f0f13;
+      --card: #1a1a24;
+      --accent: #ff4d4d;
+      --accent-glow: #ff4d4d55;
+      --text: #f0f0f5;
+      --muted: #a0a0b0;
+      --input-bg: #252533;
+      --border: #33334a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      background-image: 
+        radial-gradient(ellipse at 20% 20%, #1a0a0a 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, #0a0a1a 0%, transparent 50%);
+    }
+
+    .container {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 0 40px var(--accent-glow);
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      text-align: center;
+      margin-bottom: 0.4rem;
+      background: linear-gradient(90deg, #ff6b6b, #ff4d4d, #ff8a4d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .disclaimer {
+      background: #2a1a1a;
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem 1rem;
+      font-size: 0.85rem;
+      color: #ffaaaa;
+      margin-bottom: 1.8rem;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+      color: var(--muted);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    input[type="number"] {
+      flex: 1;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="number"]:focus {
+      border-color: var(--accent);
+    }
+
+    select {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    button {
+      width: 100%;
+      background: linear-gradient(135deg, #ff4d4d, #ff6b35);
+      border: none;
+      border-radius: 10px;
+      padding: 1rem;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px var(--accent-glow);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .results {
+      margin-top: 2rem;
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .results.show {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-card {
+      background: var(--input-bg);
+      border-radius: 12px;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border);
+    }
+
+    .result-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .result-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .result-value.big {
+      font-size: 2rem;
+      color: var(--accent);
+    }
+
+    .verdict {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #ffaaaa;
+      margin-top: 1rem;
+      line-height: 1.5;
+    }
+
+    footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💥 BMI → Calories to Explode</h1>
+    <p class="subtitle">100% satirical • 0% scientific</p>
+
+    <div class="disclaimer">
+      <strong>Disclaimer:</strong> No amount of calories will make your body explode. 
+      This is pure nonsense for entertainment. Bodies store energy as fat — they don’t detonate.
+    </div>
+
+    <div class="form-group">
+      <label for="height">Height</label>
+      <div class="input-row">
+        <input type="number" id="height" placeholder="e.g. 175" step="0.1" min="50" max="300">
+        <select id="heightUnit">
+          <option value="cm">cm</option>
+          <option value="m">m</option>
+          <option value="ft">ft</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="weight">Weight</label>
+      <div class="input-row">
+        <input type="number" id="weight" placeholder="e.g. 70" step="0.1" min="20" max="500">
+        <select id="weightUnit">
+          <option value="kg">kg</option>
+          <option value="lb">lb</option>
+        </select>
+      </div>
+    </div>
+
+    <button onclick="calculate()">Calculate Explosion Energy</button>
+
+    <div class="results" id="results">
+      <div class="result-card">
+        <div class="result-label">Your BMI</div>
+        <div class="result-value" id="bmiValue">—</div>
+      </div>
+      <div class="result-card">
+        <div class="result-label">Estimated body energy store</div>
+        <div class="result-value" id="energyValue">—</div>
+      </div>
+      <div class="result-card">
+        <div class="result-label">Satirical calories required to explode</div>
+        <div class="result-value big" id="explodeValue">—</div>
+      </div>
+      <p class="verdict" id="verdict"></p>
+    </div>
+  </div>
+
+  <footer>
+    Still zero chance of actual explosion.<br>
+    Go eat a salad or a pizza — your call.
+  </footer>
+
+  <script>
+    function calculate() {
+      let height = parseFloat(document.getElementById('height').value);
+      let weight = parseFloat(document.getElementById('weight').value);
+      const heightUnit = document.getElementById('heightUnit').value;
+      const weightUnit = document.getElementById('weightUnit').value;
+
+      if (isNaN(height) || isNaN(weight) || height <= 0 || weight <= 0) {
+        alert('Please enter valid positive numbers for height and weight.');
+        return;
+      }
+
+      // Convert everything to metric
+      if (heightUnit === 'cm') height = height / 100;
+      if (heightUnit === 'ft') height = height * 0.3048;
+      if (weightUnit === 'lb') weight = weight * 0.453592;
+
+      const bmi = weight / (height * height);
+      const bodyEnergy = weight * 2200; // rough kcal estimate
+      const explosionFactor = 1 + Math.abs(bmi - 22) / 10;
+      const caloriesToExplode = bodyEnergy * explosionFactor * 42;
+
+      // Display
+      document.getElementById('bmiValue').textContent = bmi.toFixed(1);
+      document.getElementById('energyValue').textContent = Math.round(bodyEnergy).toLocaleString() + ' kcal';
+      document.getElementById('explodeValue').textContent = Math.round(caloriesToExplode).toLocaleString() + ' kcal';
+
+      let verdict = '';
+      if (bmi < 18.5) {
+        verdict = 'Underweight range. Still won’t explode. Maybe just eat more first.';
+      } else if (bmi < 25) {
+        verdict = 'Normal BMI. Maximum anti-explosion efficiency achieved.';
+      } else if (bmi < 30) {
+        verdict = 'Overweight range. Extra padding detected. Still no boom.';
+      } else {
+        verdict = 'Higher BMI zone. More energy stored… still zero detonation risk.';
+      }
+      document.getElementById('verdict').textContent = verdict;
+
+      document.getElementById('results').classList.add('show');
+    }
+
+    // Allow Enter key to calculate
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') calculate();
+    });
+  </script>
+</body>
+</html>
